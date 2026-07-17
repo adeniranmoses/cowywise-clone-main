@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <img src="cowrywise.svg" width="250px" alt="Logo">
+    </a>
+  </nav>
+
+  <main class="page">
+    <div class="left-side">
+      <h1>Jump right in</h1><br>
+      <p>Sign in to continue</p><br>
+      <p class="new-user">New user? <a href="/cowr-sign up">Create account</a></p>
+    </div>
+
+    <div class="card">
+      <div id="messageBox" style="font-size: 14px; margin-bottom: 12px; font-weight: 600;"></div>
+
+      <div class="social-buttons">
+        <button class="btn-social" id="btnGoogle" type="button">
+          <img src="google.svg" alt="Google"> 
+          Sign in with Google
+        </button>
+
+        <button class="btn-social" id="btnApple" type="button">
+          <img src="apple (2).svg" alt="Apple">
+          Sign in with Apple
+        </button>
+      </div>
+
+      <div class="divider">or</div>
+
+      <div class="input-group">
+        <input type="email" id="emailInput" placeholder="Email Address" autocomplete="email" />
+      </div>
+
+      <div class="input-group password-field">
+        <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password" />
+      </div>
+
+      <a href="#" class="forgot-link">Forgot password?</a>
+
+      <button class="btn-signin" id="btnSignin" type="button">Sign in</button>
+    </div>
+  </main>
+
+  <button class="chat-bubble" title="Chat support">
+    <img src="a5971d1b1fbb04e757204fbf07553916 (1).png" alt="" width="30px">
+  </button>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

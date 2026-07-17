@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="sign.css">
+    <title>Create Account Page</title>
+    <style>
+        body {
+            background-color: rgb(245, 247, 250);
+            margin: 0;
+            padding: 90px 80px;
+            box-sizing: border-box;
+            font-family: "Roboto", sans-serif;
+            overflow: auto;
+            background-image: url('./images/signup-bg.svg');
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: 42%;
+            background-attachment: scroll;
+        }
+
+        @media (max-width: 1024px) {
+            .su-google{
+                max-width: 50%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .su-google{
+                max-width: 40%;
+            }
+            .logo-div{
+                margin-bottom: 2vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 30px 30px;
+            }
+
+            .su-h5{
+                display: none;
+            }
+
+            .div-ft{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                margin-top: 40px;
+                margin-bottom: 180px;
+            }
+
+            .su-p{
+                padding: 0;
+                text-align: center;
+            }
+
+            .su-h{
+                font-size: 35px;
+                font-weight: 600;
+                color: rgb(10, 46, 101);
+            }
+
+            body{
+                background-image: none;
+            }
+            .su-google{
+                max-width: 100%;
+                text-align: center;
+            }
+            .su-h{
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo-div">
+    <img src="./images/logo.svg" alt="">
+</div>
+
+<div class="row">
+    <div class="col-lg-7 col-md-12 col-sm-12">
+        <div style="display: flex; flex-direction: column;">
+            <div class="si-form">
+                <h3 class="ca-h">Complete your profile</h3>
+
+                <div style="display: flex; justify-content: space-between; align-items: center">
+                    <div class="input-group2">
+                        <input type="text" id="fnameInput" required>
+                        <label for="fnameInput" id="fnameLabel"> First Name</label>
+                    </div>
+                    <div class="input-group2">
+                        <input type="text" id="lnameInput" required>
+                        <label for="lnameInput" id="lnameLabel"> Last Name</label>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center">
+                    <div class="input-group2">
+                        <input type="text" id="unameInput" required>
+                        <label for="unameInput" id="unameLabel">Username</label>
+                        <i class="fa-regular fa-user ca-phone"></i>
+                    </div>
+                    <div class="input-group2">
+                        <input type="text" id="phoneInput" placeholder="+234..." required>
+                        <label for="phoneInput" id="phoneLabel">Phone Number</label>
+                        <i class="fa-solid fa-phone ca-phone"></i>
+                    </div>
+                </div>
+
+                <div class="mb-2 input-group" style="position: relative;">
+                    <input type="password" id="password" required style="width: 100%;">
+                    <label for="password">Password</label>
+                    <i class="fa fa-eye si-eye" id="togglePassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; z-index: 10;"></i>
+                </div>
+
+                <div id="errorMSG" style="color: rgb(255, 0, 0); font-size: 13px; font-weight: 500; margin: 10px 0;"></div>
+
+                <div class="ca-term">
+                    <div class="si-chat">
+                        <span>By tapping on Create Account, you agree to our <a href="">Terms and Conditions</a> and <a href="">Privacy Policy</a></span>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; align-items: center">
+                    <button onclick="btnCreate()" class="btn btn-primary w-50 mt-5 ff">Create account</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="foot">
+            <div>
+                <img src="./images/sec.png" alt="">
+                <span>Cowrywise is licensed by the SEC</span>
+            </div>
+            <a href="">Need Help?</a>
+        </div>
+    </div>
+
+    <div class="col-lg-5 col-md-12 col-sm-12 ps-lg-5 ps-md-3 py-4">
+        <div class="ps-lg-5 div-ft">
+            <h5 class="ca-h5">Invest with over 1 million customers like you</h5>
+            <p class="ca-p">Wow, great app. It's the most reliable, trustworthy, saving and investment platform.</p>
+            <p class="ca-p" style="font-weight: 600">Precious Nmessomma</p>
+            <img src="./images/create_precious.png" style="width: 50px;height: 50px; border-radius: 30px">
+        </div>
+    </div>
+</div>
+
+<div class="fav">
+    <img src="./images/touch-icon.png" alt="" class="fav-icon">
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDin_imbxscsw4LO0CqzUaP9BSG-jYAWG8",
+    authDomain: "cowry-projectl2.firebaseapp.com",
+    projectId: "cowry-projectl2",
+    storageBucket: "cowry-projectl2.firebasestorage.app",
+    messagingSenderId: "1083618525790",
+    appId: "1:1083618525790:web:80d234edc963cf11ca6acf"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.firebaseAuth = getAuth(app);
+  window.firebaseCreateUser = createUserWithEmailAndPassword;
+  window.firebaseUpdateProfile = updateProfile;
+</script>
+
+<script>
+  // 1. Password Visibility Toggle Logic
+  const passwordField = document.getElementById("password");
+  const togglePasswordIcon = document.getElementById("togglePassword");
+
+  togglePasswordIcon.addEventListener("click", function () {
+      const isPassword = passwordField.getAttribute("type") === "password";
+      passwordField.setAttribute("type", isPassword ? "text" : "password");
+
+      this.classList.toggle("fa-eye");
+      this.classList.toggle("fa-eye-slash");
+  });
+
+  window.addEventListener('DOMContentLoaded', function() {
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) {
+      alert('Please sign up with your email first');
+      window.location.href = 'index.html';
+      return;
+    }
+  });
+
+  function btnCreate() {
+    const fnameInput = document.getElementById('fnameInput').value.trim();
+    const lnameInput = document.getElementById('lnameInput').value.trim();
+    const unameInput = document.getElementById('unameInput').value.trim();
+    const phoneInput = document.getElementById('phoneInput').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const errorMSG = document.getElementById('errorMSG');
+
+    errorMSG.textContent = '';
+
+    if (!fnameInput || !lnameInput || !unameInput || !phoneInput || !password) {
+      errorMSG.textContent = 'All fields are required.';
+      return;
+    }
+
+    if (password.length < 8) {
+      errorMSG.textContent = 'Password must be at least 8 characters.';
+      return;
+    }
+
+    const cleanPhone = phoneInput.replace(/[\s-]/g, ''); 
+    let isValidCountryPhone = false;
+
+    if (cleanPhone.startsWith('+234')) {
+      if (cleanPhone.length === 14) isValidCountryPhone = true;
+    } else if (cleanPhone.startsWith('+1')) {
+      if (cleanPhone.length === 12) isValidCountryPhone = true;
+    } else if (cleanPhone.startsWith('+44')) {
+      if (cleanPhone.length === 13) isValidCountryPhone = true;
+    } else {
+      errorMSG.textContent = 'Invalid country prefix. Please use +234, +1, and removebracket or +44.';
+      return;
+    }
+
+    if (!isValidCountryPhone) {
+      errorMSG.textContent = 'Invalid number length for the selected country code 0r using bracket.';
+      return;
+    }
+
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) {
+      errorMSG.textContent = 'Missing email. Please restart sign up.';
+      return;
+    }
+
+    const createBtn = document.querySelector('.ff');
+    createBtn.disabled = true;
+    createBtn.textContent = 'Creating account...';
+
+    window.firebaseCreateUser(window.firebaseAuth, userEmail, password)
+      .then((userCredential) => {
+        return window.firebaseUpdateProfile(userCredential.user, {
+          displayName: `${fnameInput} ${lnameInput}`
+        });
+      })
+      .then(() => {
+        const userData = {
+          email: userEmail,
+          firstName: fnameInput,
+          lastName: lnameInput,
+          username: unameInput,
+          phone: cleanPhone,
+          createdAt: new Date().toISOString()
+        };
+
+        localStorage.setItem(unameInput, JSON.stringify(userData));
+        localStorage.setItem('currentUser', unameInput);
+        localStorage.setItem('userName', `${fnameInput} ${lnameInput}`);
+
+        alert('Account created successfully!');
+        window.location.href = 'cowr-sign up/createPIN.html';
+      })
+      .catch((error) => {
+        if (error.code === 'auth/email-already-in-use') {
+          errorMSG.textContent = 'This email is already registered. Try signing in instead.';
+        } else if (error.code === 'auth/weak-password') {
+          errorMSG.textContent = 'Password is too weak.';
+        } else if (error.code === 'auth/invalid-email') {
+          errorMSG.textContent = 'That email address looks invalid.';
+        } else {
+          errorMSG.textContent = `Error: ${error.message}`;
+        }
+      })
+      .finally(() => {
+        createBtn.disabled = false;
+        createBtn.textContent = 'Create account';
+      });
+  }
+</script>
+</body>
+</html>

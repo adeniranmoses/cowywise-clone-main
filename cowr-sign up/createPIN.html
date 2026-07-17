@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>Create PIN</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f5f7fb;
+        }
+
+        .pin-card{
+            width:400px;
+            background:white;
+            border-radius:20px;
+            padding:35px 25px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .lock-icon{
+            font-size:30px;
+            margin-bottom:5px;
+        }
+
+        h2{
+            color:#0e2f6e;
+            font-size:38px;
+            font-weight:500;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            color:#7c8aa5;
+            font-size:15px;
+            line-height:1.7;
+            margin-bottom:15px;
+        }
+
+        h3{
+            color:#17366f;
+            margin-bottom:15px;
+            font-size:22px;
+            font-weight:600;
+        }
+
+        span{
+            color:#17366f;
+            margin-bottom:15px;
+            font-size:22px;
+            font-weight:600;
+        }
+
+        .pin-container{
+            display:flex;
+            justify-content:center;
+            gap:18px;
+            margin-bottom:25px;
+        }
+
+        .pin-container input{
+            width:65px;
+            height:65px;
+            border:1px solid #dfe4ea;
+            border-radius:12px;
+            text-align:center;
+            font-size:28px;
+            font-weight:bold;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .pin-container input:focus{
+            border-color:#1f5ed9;
+            box-shadow:0 0 8px rgba(31,94,217,.2);
+        }
+
+        button{
+            margin-top:15px;
+            width:180px;
+            height:55px;
+            border:none;
+            border-radius:10px;
+            background:#6da4ff;
+            color:white;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#4d8eff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pin-card">
+
+        <div class="lock-icon">
+            <svg width="70" height="70" viewBox="0 0 24 24" fill="none">
+                <path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="#17366f" stroke-width="2"/>
+                <rect x="5" y="11" width="14" height="10" stroke="#17366f" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <h2>Create PIN</h2>
+
+        <p class="subtitle">
+            Your PIN adds an extra layer of security to
+            your Cowrywise account
+        </p>
+
+        <h3>Create your PIN</h3>
+
+        <div class="pin-container">
+            <input type="password" id="pinNo1" maxlength="1" class="pin-box">
+            <input type="password" id="pinNo2" maxlength="1" class="pin-box">
+            <input type="password" id="pinNo3" maxlength="1" class="pin-box">
+            <input type="password" id="pinNo4" maxlength="1" class="pin-box">
+        </div>
+
+        <h3>Confirm your PIN</h3>
+
+        <div class="pin-container">
+            <input type="password" id="CpinNo1" maxlength="1" class="pin-box">
+            <input type="password" id="CpinNo2" maxlength="1" class="pin-box">
+            <input type="password" id="CpinNo3" maxlength="1" class="pin-box">
+            <input type="password" id="CpinNo4" maxlength="1" class="pin-box">
+        </div>
+
+        <span id="errMSG" style="color: rgb(255, 0, 0); font-size: 15px; font-weight: 400; margin-top: 0">
+        </span>
+
+        <button onclick="btnCreatePin()">
+            Create PIN
+        </button>
+
+    </div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+      alert('Please create an account first');
+      window.location.href = 'index.html';
+      return;
+    }
+
+    const pinIds = ['pinNo1', 'pinNo2', 'pinNo3', 'pinNo4', 'CpinNo1', 'CpinNo2', 'CpinNo3', 'CpinNo4'];
+    pinIds.forEach((id, index) => {
+      const box = document.getElementById(id);
+      box.addEventListener('input', function () {
+        if (this.value.length === 1 && index < pinIds.length - 1) {
+          document.getElementById(pinIds[index + 1]).focus();
+        }
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && this.value === '' && index > 0) {
+          document.getElementById(pinIds[index - 1]).focus();
+        }
+      });
+    });
+  });
+
+  function btnCreatePin() {
+    const pin = ['pinNo1', 'pinNo2', 'pinNo3', 'pinNo4']
+      .map(id => document.getElementById(id).value)
+      .join('');
+    const confirmPin = ['CpinNo1', 'CpinNo2', 'CpinNo3', 'CpinNo4']
+      .map(id => document.getElementById(id).value)
+      .join('');
+    const errMSG = document.getElementById('errMSG');
+
+    errMSG.textContent = '';
+
+    if (pin.length < 4 || confirmPin.length < 4) {
+      errMSG.textContent = 'Please fill in all PIN digits.';
+      return;
+    }
+
+    if (!/^\d{4}$/.test(pin)) {
+      errMSG.textContent = 'PIN must be exactly 4 digits.';
+      return;
+    }
+
+    if (pin !== confirmPin) {
+      errMSG.textContent = 'PINs do not match.';
+      return;
+    }
+
+    const currentUser = localStorage.getItem('currentUser');
+    const userData = JSON.parse(localStorage.getItem(currentUser));
+    userData.pin = pin;
+    localStorage.setItem(currentUser, JSON.stringify(userData));
+
+    // ---- Fixes the Username display on dashboard.html ----
+    if (userData) {
+      // Check for 'fullName' or 'name' inside your registered user object
+      const displayName = userData.firstName || userData.username;
+      if (displayName) {
+        localStorage.setItem('userName', displayName.trim());
+      }
+    }
+    
+    alert('PIN created successfully!');
+    window.location.href = 'dashboard.html';
+  }
+</script>
+
+</body>
+</html>
